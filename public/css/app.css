@@ -1,0 +1,105 @@
+/* ============================================================
+   Laravel Project — one CSS file for all views
+   ============================================================ */
+:root{
+  --primary:#6d28d9; --primary-dark:#4c1d95; --accent:#f59e0b;
+  --bg:#f4f1fb; --card:#ffffff; --text:#1f2430; --muted:#6b7280;
+  --border:#e5e0f5; --danger:#dc2626; --radius:14px;
+  --shadow:0 10px 30px rgba(76,29,149,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+  background:linear-gradient(160deg,#ede9fe 0%,var(--bg) 45%,#fff7ed 100%);
+  min-height:100vh;display:flex;flex-direction:column;
+}
+/* ---------- Navbar ---------- */
+.navbar{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  padding:14px 28px;color:#fff;
+  background:linear-gradient(90deg,var(--primary-dark),var(--primary) 60%,#9333ea);
+  box-shadow:var(--shadow);position:sticky;top:0;z-index:10;
+}
+.brand{color:#fff;text-decoration:none;font-size:1.25rem;font-weight:800;letter-spacing:.3px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap}
+.nav-links a{
+  color:#fff;text-decoration:none;font-weight:600;padding:8px 16px;border-radius:999px;
+  background:rgba(255,255,255,.14);transition:.25s;
+}
+.nav-links a:hover{background:var(--accent);color:#1f2430;transform:translateY(-1px)}
+/* ---------- Layout ---------- */
+.container{width:min(1100px,94%);margin:32px auto;flex:1}
+h1{font-size:2.2rem;margin-bottom:12px}
+h2{
+  font-size:1.7rem;margin-bottom:18px;color:var(--primary-dark);
+  border-inline-start:6px solid var(--accent);padding-inline-start:12px;
+}
+footer{text-align:center;padding:18px;color:var(--muted);font-size:.9rem}
+/* ---------- Hero (home) ---------- */
+.hero{
+  text-align:center;background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:56px 24px;box-shadow:var(--shadow);
+}
+.hero p{color:var(--muted);font-size:1.1rem;margin-bottom:26px}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+/* ---------- Buttons ---------- */
+.btn{
+  display:inline-block;background:linear-gradient(135deg,var(--primary),#9333ea);color:#fff;
+  border:none;cursor:pointer;text-decoration:none;font-weight:700;font-size:.98rem;
+  padding:11px 22px;border-radius:999px;transition:.25s;box-shadow:0 6px 16px rgba(109,40,217,.28);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(109,40,217,.35)}
+.btn-secondary{background:#fff;color:var(--primary-dark);border:2px solid var(--primary);box-shadow:none}
+.btn-secondary:hover{background:var(--primary);color:#fff}
+.icon-btn{
+  display:inline-block;background:#ede9fe;border:none;cursor:pointer;text-decoration:none;
+  font-size:1.05rem;padding:7px 12px;border-radius:10px;transition:.2s;
+}
+.icon-btn:hover{background:#ddd6fe;transform:scale(1.08)}
+.icon-btn.danger{background:#fee2e2}
+.icon-btn.danger:hover{background:#fecaca}
+/* ---------- Search ---------- */
+.search-form{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.search-form input[type="text"]{
+  flex:1;min-width:220px;padding:12px 18px;font-size:1rem;border:2px solid var(--border);
+  border-radius:999px;background:#fff;outline:none;transition:.25s;
+}
+.search-form input[type="text"]:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(109,40,217,.15)}
+/* ---------- Tables ---------- */
+.table-wrap{overflow-x:auto;margin-top:18px;border-radius:var(--radius);box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;background:var(--card);overflow:hidden}
+th{
+  background:linear-gradient(90deg,var(--primary-dark),var(--primary));color:#fff;
+  padding:14px 12px;text-align:start;font-size:.95rem;white-space:nowrap;
+}
+td{padding:12px;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:nth-child(even),tr:nth-child(even){background:#faf8ff}
+tr:hover{background:#f1ebff}
+.thumb{width:54px;height:54px;object-fit:cover;border-radius:12px;border:2px solid var(--border)}
+.empty{
+  text-align:center;color:var(--muted);background:var(--card);border:2px dashed var(--border);
+  border-radius:var(--radius);padding:36px;margin-top:18px;font-size:1.05rem;
+}
+/* ---------- Forms ---------- */
+.form-card{
+  background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:30px;box-shadow:var(--shadow);max-width:640px;
+}
+.form-card label{display:block;font-weight:700;margin:16px 0 6px;color:var(--primary-dark)}
+.form-card input,.form-card textarea{
+  width:100%;padding:12px 14px;font-size:1rem;border:2px solid var(--border);
+  border-radius:12px;background:#fcfbff;outline:none;transition:.25s;font-family:inherit;
+}
+.form-card textarea{min-height:96px;resize:vertical}
+.form-card input:focus,.form-card textarea:focus{
+  border-color:var(--primary);background:#fff;box-shadow:0 0 0 4px rgba(109,40,217,.15);
+}
+.form-card .btn{margin-top:22px;margin-inline-end:10px}
+.error{display:block;color:var(--danger);font-size:.88rem;font-weight:600;margin-top:5px}
+/* ---------- Responsive ---------- */
+@media (max-width:640px){
+  .navbar{justify-content:center;text-align:center}
+  h1{font-size:1.7rem} h2{font-size:1.4rem}
+  .form-card{padding:20px}
+  .search-form .btn{flex:1;text-align:center}
+}
