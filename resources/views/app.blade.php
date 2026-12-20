@@ -13,6 +13,7 @@
             <a href="/">Home</a>
             <a href="/student">Students</a>
             <a href="/course">Courses</a>
+            <a href="/enrollment">Enrollments</a>
         </div>
     </nav>
     <main class="container">

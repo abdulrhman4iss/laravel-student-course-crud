@@ -30,7 +30,14 @@
                 </td>
                 <td>{{ $c->name }}</td>
                 <td>{{ $c->description }}</td>
-                <td>{{ $c->capacity }}</td>
+                <td>
+                    <span class="capacity-text">{{ $c->enrollments_count }} / {{ $c->capacity }}</span>
+                    @if($c->isFull())
+                        <span class="badge badge-danger">Full</span>
+                    @else
+                        <span class="badge badge-active">{{ $c->seatsLeft() }} seats left</span>
+                    @endif
+                </td>
                 <td>{{ $c->start_date }}</td>
                 <td>{{ $c->end_date }}</td>
                 <td><a class="icon-btn" href="{{ route('courses.edit', $c->id) }}">📝</a></td>

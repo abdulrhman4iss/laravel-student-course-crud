@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CourseController;
+use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\StudentController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,3 +24,11 @@ Route::post("/course/save", [CourseController::class, 'store'])->name("course.st
 Route::get("/course/{course}", [CourseController::class, 'edit'])->name("courses.edit");
 Route::put("/course/update/{course}", [CourseController::class, 'update'])->name("course.update");
 Route::delete("/course/delete/{course}", [CourseController::class, 'destroy'])->name("course.delete");
+
+// Enrollments: one student can enroll in multiple courses
+Route::get("/enrollment", [EnrollmentController::class, 'index'])->name("enrollment");
+Route::get("/enrollment/add", [EnrollmentController::class, 'create'])->name("enrollment.create");
+Route::post("/enrollment/save", [EnrollmentController::class, 'store'])->name("enrollment.store");
+Route::get("/enrollment/{enrollment}", [EnrollmentController::class, 'edit'])->name("enrollments.edit");
+Route::put("/enrollment/update/{enrollment}", [EnrollmentController::class, 'update'])->name("enrollment.update");
+Route::delete("/enrollment/delete/{enrollment}", [EnrollmentController::class, 'destroy'])->name("enrollment.delete");

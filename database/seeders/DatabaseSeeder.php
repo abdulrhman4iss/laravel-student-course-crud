@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Course;
+use App\Models\Enrollment;
 use App\Models\Student;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
@@ -23,7 +24,17 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
-        Course::factory(20)->create();
-        Student::factory(20)->create();
+        $courses = Course::factory(20)->create();
+        $students = Student::factory(20)->create();
+
+        // Each student enrolls in two courses; each course receives two students.
+        foreach ($students as $index => $student) {
+            foreach ([$index, ($index + 1) % $courses->count()] as $courseIndex) {
+                Enrollment::create([
+                    'student_id' => $student->id,
+                    'course_id' => $courses[$courseIndex]->id,
+                ]);
+            }
+        }
     }
 }
