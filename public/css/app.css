@@ -480,3 +480,18 @@ html[data-theme="dark"] h1,html[data-theme="dark"] h2{color:#ffffff}
 html[data-theme="dark"] .hero h1{color:#ffffff;text-shadow:0 2px 26px rgba(20,8,48,.45)}
 html[data-theme="dark"] .hero p{color:rgba(255,255,255,.92)}
 html[data-theme="dark"] h3{color:#e2d2ff}
+
+/* Select dropdown: native popup options must stay readable in both modes.
+   Without explicit option colors, dark-mode white text lands on the
+   browser's white popup background and the list looks empty. */
+select{color-scheme:light}
+select option,select optgroup{background-color:#ffffff;color:#322a45}
+select option:checked{background-color:#ece7f7;color:#4c2a85;font-weight:700}
+select option:disabled{color:#9a90b5}
+html[data-theme="dark"] select{
+  color-scheme:dark;background-color:#2b1f4a;color:#ffffff}
+html[data-theme="dark"] select:focus{background-color:#37265e;color:#ffffff}
+html[data-theme="dark"] select option,
+html[data-theme="dark"] select optgroup{background-color:#2b1f4a;color:#ffffff}
+html[data-theme="dark"] select option:checked{background-color:#552f96;color:#ffffff;font-weight:700}
+html[data-theme="dark"] select option:disabled{color:#9a90b5}
