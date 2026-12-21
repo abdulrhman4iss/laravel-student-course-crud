@@ -7,6 +7,7 @@ use App\Models\Enrollment;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class EnrollmentController extends Controller
@@ -23,7 +24,7 @@ class EnrollmentController extends Controller
                         ->orWhere('email', 'like', "%{$search}%");
                 })->orWhereHas('course', function ($courseQuery) use ($search) {
                     $courseQuery->where('name', 'like', "%{$search}%");
-                });
+                })->orWhere('status', 'like', "%{$search}%");
             })
             ->latest()
             ->get();
@@ -45,6 +46,7 @@ class EnrollmentController extends Controller
             'student_id' => 'required|exists:students,id',
             'course_ids' => 'required|array|min:1',
             'course_ids.*' => 'required|integer|distinct|exists:courses,id',
+            'status' => ['required', Rule::in(Enrollment::STATUSES)],
         ]);
 
         DB::transaction(function () use ($data) {
@@ -81,6 +83,7 @@ class EnrollmentController extends Controller
                 Enrollment::create([
                     'student_id' => $data['student_id'],
                     'course_id' => $courseId,
+                    'status' => $data['status'],
                 ]);
             }
         });
@@ -102,6 +105,7 @@ class EnrollmentController extends Controller
         $data = $request->validate([
             'student_id' => 'required|exists:students,id',
             'course_id' => 'required|exists:courses,id',
+            'status' => ['required', Rule::in(Enrollment::STATUSES)],
         ]);
 
         DB::transaction(function () use ($data, $enrollment) {

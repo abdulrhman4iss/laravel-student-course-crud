@@ -50,6 +50,15 @@
         @error('course_ids')<span class="error">{{ $message }}</span>@enderror
         @error('course_ids.*')<span class="error">{{ $message }}</span>@enderror
 
+
+        <label for="status">Status</label>
+        <select id="status" name="status" class="@error('status') is-invalid @enderror" required>
+            @foreach(\App\Models\Enrollment::STATUSES as $status)
+                <option value="{{ $status }}" @selected(old('status', 'active') === $status)>{{ ucfirst($status) }}</option>
+            @endforeach
+        </select>
+        @error('status')<span class="error">{{ $message }}</span>@enderror
+
         <button class="btn" type="submit">Save Enrollments</button>
         <a class="btn btn-secondary" href="/enrollment">Back</a>
     </form>

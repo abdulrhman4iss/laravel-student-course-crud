@@ -17,6 +17,7 @@ class EnrollmentFactory extends Factory
         return [
             'student_id' => Student::factory(),
             'course_id' => Course::factory(),
+            'status' => fake()->randomElement(Enrollment::STATUSES),
         ];
     }
 }

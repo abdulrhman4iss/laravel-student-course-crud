@@ -26,9 +26,11 @@ class EnrollmentTest extends TestCase
         $this->post('/enrollment/save', [
             'student_id' => $student->id,
             'course_ids' => $courses->pluck('id')->all(),
+            'status' => 'pending',
         ])->assertRedirect('/enrollment');
 
         $this->assertDatabaseCount('enrollments', 3);
+        $this->assertSame(3, Enrollment::where('status', 'pending')->count());
         $this->assertSame(3, $student->fresh()->courses()->count());
     }
 
@@ -44,6 +46,7 @@ class EnrollmentTest extends TestCase
         $this->from('/enrollment/add')->post('/enrollment/save', [
             'student_id' => $student->id,
             'course_ids' => [$available->id, $full->id],
+            'status' => 'active',
         ])->assertRedirect('/enrollment/add')->assertSessionHasErrors('course_ids');
 
         $this->assertDatabaseMissing('enrollments', [
@@ -61,6 +64,7 @@ class EnrollmentTest extends TestCase
         $this->from('/enrollment/add')->post('/enrollment/save', [
             'student_id' => $student->id,
             'course_ids' => [$course->id],
+            'status' => 'active',
         ])->assertSessionHasErrors('course_ids');
 
         $this->assertDatabaseCount('enrollments', 1);
@@ -83,12 +87,14 @@ class EnrollmentTest extends TestCase
         $this->put("/enrollment/update/{$enrollment->id}", [
             'student_id' => $student->id,
             'course_id' => $secondCourse->id,
+            'status' => 'completed',
         ])->assertRedirect('/enrollment');
 
         $this->assertDatabaseHas('enrollments', [
             'id' => $enrollment->id,
             'student_id' => $student->id,
             'course_id' => $secondCourse->id,
+            'status' => 'completed',
         ]);
 
         $this->delete("/enrollment/delete/{$enrollment->id}")
@@ -118,6 +124,7 @@ class EnrollmentTest extends TestCase
             ->put("/enrollment/update/{$enrollment->id}", [
                 'student_id' => $student->id,
                 'course_id' => $fullCourse->id,
+                'status' => 'active',
             ])
             ->assertSessionHasErrors('course_id');
 
@@ -143,5 +150,30 @@ class EnrollmentTest extends TestCase
         ])->assertSessionHasErrors('capacity');
 
         $this->assertSame(10, $course->fresh()->capacity);
+    }
+
+    public function test_status_badge_shows_on_list_and_invalid_status_is_rejected(): void
+    {
+        $student = Student::factory()->create();
+        $course = Course::factory()->create(['capacity' => 10]);
+        Enrollment::create([
+            'student_id' => $student->id,
+            'course_id' => $course->id,
+            'status' => 'active',
+        ]);
+
+        $this->get('/enrollment')->assertOk()
+            ->assertSee('Status')
+            ->assertSee('badge-active', false)
+            ->assertSee('Active');
+        $this->get('/enrollment/add')->assertOk()->assertSee('name="status"', false);
+
+        $otherCourse = Course::factory()->create(['capacity' => 10]);
+        $this->from('/enrollment/add')->post('/enrollment/save', [
+            'student_id' => $student->id,
+            'course_ids' => [$otherCourse->id],
+            'status' => 'unknown',
+        ])->assertSessionHasErrors('status');
+        $this->assertDatabaseCount('enrollments', 1);
     }
 }

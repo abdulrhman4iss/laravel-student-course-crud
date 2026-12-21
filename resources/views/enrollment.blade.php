@@ -8,7 +8,7 @@
 @endif
 
 <form class="search-form" action="/enrollment" method="GET">
-    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search by student, email or course...">
+    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search by student, email, course or status...">
     <button class="btn" type="submit">🔍 Search</button>
     @if(!empty($search))
         <a class="btn btn-secondary" href="/enrollment">Clear</a>
@@ -22,7 +22,7 @@
 <table>
     <thead>
         <tr>
-            <th>ID</th><th>Student</th><th>Course</th><th>Course Capacity</th>
+            <th>ID</th><th>Student</th><th>Course</th><th>Status</th><th>Course Capacity</th>
             <th>Enrolled At</th><th>Edit</th><th>Delete</th>
         </tr>
     </thead>
@@ -35,6 +35,7 @@
                 <span class="muted-text">{{ $enrollment->student->email }}</span>
             </td>
             <td>{{ $enrollment->course->name }}</td>
+            <td><span class="badge {{ $enrollment->statusBadgeClass() }}">{{ $enrollment->statusLabel() }}</span></td>
             <td>
                 <span class="capacity-text">{{ $enrollment->course->enrollments_count }} / {{ $enrollment->course->capacity }}</span>
                 @if($enrollment->course->isFull())

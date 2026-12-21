@@ -33,6 +33,7 @@ class DatabaseSeeder extends Seeder
                 Enrollment::create([
                     'student_id' => $student->id,
                     'course_id' => $courses[$courseIndex]->id,
+                    'status' => Enrollment::STATUSES[($index + $courseIndex) % count(Enrollment::STATUSES)],
                 ]);
             }
         }

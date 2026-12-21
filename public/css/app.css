@@ -201,7 +201,8 @@ p{margin-bottom:14px}
 .badge::before,.status-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .badge-active,.status-active,.badge-success,.status-success{background:var(--success-soft);color:#15803d;border-color:#bbf7d0}
 .badge-active::before,.status-active::before{background:var(--success);box-shadow:0 0 0 3px rgba(22,163,74,.18)}
-.badge-inactive,.status-inactive{background:var(--neutral-soft);color:var(--neutral);border-color:#e5e7eb}
+.badge-inactive,.status-inactive{background:var(--danger-soft);color:#b91c1c;border-color:#fecaca}
+.badge-inactive::before,.status-inactive::before{background:var(--danger);box-shadow:0 0 0 3px rgba(220,38,38,.18)}
 .badge-pending,.status-pending{background:var(--warning-soft);color:#b45309;border-color:#fde68a}
 .badge-completed,.status-completed,.badge-info,.status-info{background:var(--info-soft);color:#1d4ed8;border-color:#bfdbfe}
 .badge-danger,.status-danger,.badge-rejected,.status-rejected{background:var(--danger-soft);color:#b91c1c;border-color:#fecaca}
@@ -468,7 +469,8 @@ html[data-theme="dark"] .badge-pending,html[data-theme="dark"] .status-pending,
 html[data-theme="dark"] .badge-accent,html[data-theme="dark"] .status-accent{color:#ecd3a0;border-color:#5a4c2c}
 html[data-theme="dark"] .badge-completed,html[data-theme="dark"] .status-completed,
 html[data-theme="dark"] .badge-info,html[data-theme="dark"] .status-info{color:#aec6ee;border-color:#38496b}
-html[data-theme="dark"] .badge-danger,html[data-theme="dark"] .status-danger{color:#f0b6bd;border-color:#5c3540}
+html[data-theme="dark"] .badge-danger,html[data-theme="dark"] .status-danger,
+html[data-theme="dark"] .badge-inactive,html[data-theme="dark"] .status-inactive{color:#f0b6bd;border-color:#5c3540}
 .course-option{background:var(--primary-softer)}
 .course-option:has(input:checked){background:linear-gradient(150deg,var(--primary-soft),var(--accent-soft))}
 .capacity-meter{background:var(--primary-soft)}

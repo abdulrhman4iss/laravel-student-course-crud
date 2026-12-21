@@ -10,10 +10,27 @@ class Enrollment extends Model
 {
     use HasFactory;
 
+    public const STATUSES = ['active', 'pending', 'completed', 'inactive'];
+
     protected $fillable = [
         'student_id',
         'course_id',
+        'status',
     ];
+
+    protected $attributes = [
+        'status' => 'active',
+    ];
+
+    public function statusLabel(): string
+    {
+        return ucfirst($this->status ?? 'active');
+    }
+
+    public function statusBadgeClass(): string
+    {
+        return 'badge-'.($this->status ?? 'active');
+    }
 
     public function student(): BelongsTo
     {
