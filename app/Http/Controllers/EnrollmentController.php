@@ -7,6 +7,7 @@ use App\Models\Enrollment;
 use App\Models\Student;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
@@ -24,7 +25,13 @@ class EnrollmentController extends Controller
                         ->orWhere('email', 'like', "%{$search}%");
                 })->orWhereHas('course', function ($courseQuery) use ($search) {
                     $courseQuery->where('name', 'like', "%{$search}%");
-                })->orWhere('status', 'like', "%{$search}%");
+                });
+
+                // After `git pull` but before `php artisan migrate` the status
+                // column may not exist yet; searching must not crash then.
+                if (Schema::hasColumn('enrollments', 'status')) {
+                    $query->orWhere('status', 'like', "%{$search}%");
+                }
             })
             ->latest()
             ->get();
@@ -46,8 +53,14 @@ class EnrollmentController extends Controller
             'student_id' => 'required|exists:students,id',
             'course_ids' => 'required|array|min:1',
             'course_ids.*' => 'required|integer|distinct|exists:courses,id',
-            'status' => ['required', Rule::in(Enrollment::STATUSES)],
+            'status' => ['sometimes', Rule::in(Enrollment::STATUSES)],
         ]);
+
+        $data['status'] ??= 'active';
+
+        if (! Schema::hasColumn('enrollments', 'status')) {
+            unset($data['status']);
+        }
 
         DB::transaction(function () use ($data) {
             $courses = Course::query()
@@ -80,11 +93,16 @@ class EnrollmentController extends Controller
             }
 
             foreach ($data['course_ids'] as $courseId) {
-                Enrollment::create([
+                $enrollment = [
                     'student_id' => $data['student_id'],
                     'course_id' => $courseId,
-                    'status' => $data['status'],
-                ]);
+                ];
+
+                if (isset($data['status'])) {
+                    $enrollment['status'] = $data['status'];
+                }
+
+                Enrollment::create($enrollment);
             }
         });
 
@@ -105,8 +123,18 @@ class EnrollmentController extends Controller
         $data = $request->validate([
             'student_id' => 'required|exists:students,id',
             'course_id' => 'required|exists:courses,id',
-            'status' => ['required', Rule::in(Enrollment::STATUSES)],
+            'status' => ['sometimes', Rule::in(Enrollment::STATUSES)],
         ]);
+
+        // Keep the current status when an older/cached edit form sends none,
+        // and never write the column before its migration has run
+        // (`git pull` without `php artisan migrate` used to crash Update
+        // with "no such column: status").
+        $data['status'] ??= $enrollment->status ?? 'active';
+
+        if (! Schema::hasColumn('enrollments', 'status')) {
+            unset($data['status']);
+        }
 
         DB::transaction(function () use ($data, $enrollment) {
             $course = Course::query()

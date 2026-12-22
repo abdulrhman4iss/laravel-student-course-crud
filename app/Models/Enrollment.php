@@ -18,10 +18,6 @@ class Enrollment extends Model
         'status',
     ];
 
-    protected $attributes = [
-        'status' => 'active',
-    ];
-
     public function statusLabel(): string
     {
         return ucfirst($this->status ?? 'active');
