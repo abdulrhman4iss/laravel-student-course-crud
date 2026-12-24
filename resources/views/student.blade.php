@@ -10,12 +10,15 @@
             <a class="btn btn-secondary" href="/student">Clear</a>
         @endif
     </form>
+    @can('manage-students')
     <a class="btn" href="/student/add">➕ Add Student</a>
+    @endcan
     @if(count($students) > 0)
     <div class="table-wrap">
     <table>
         <tr>
-            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Age</th><th>Edit</th><th>Delete</th>
+            <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Age</th>@can('manage-students')<th>Edit</th>@endcan
+            @can('delete-records')<th>Delete</th>@endcan
         </tr>
         @foreach ($students as $s)
             <tr>
@@ -24,14 +27,14 @@
                 <td>{{ $s->email }}</td>
                 <td>{{ $s->phone }}</td>
                 <td>{{ $s->age }}</td>
-                <td><a class="icon-btn" href="{{ route('students.edit', $s->id) }}">📝</a></td>
-                <td>
+                @can('manage-students')<td><a class="icon-btn" href="{{ route('students.edit', $s->id) }}">📝</a></td>@endcan
+                @can('delete-records')<td>
                     <form action="{{ route('student.delete', $s->id) }}" method="POST" onsubmit="return confirm('Delete this student?')">
                         @csrf
                         @method("DELETE")
                         <button class="icon-btn danger" type="submit">❌</button>
                     </form>
-                </td>
+                </td>@endcan
             </tr>
         @endforeach
     </table>

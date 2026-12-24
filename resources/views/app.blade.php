@@ -15,6 +15,18 @@
             <a href="/student" @class(['active' => request()->is('student*')]) @if(request()->is('student*')) aria-current="page" @endif>Students</a>
             <a href="/course" @class(['active' => request()->is('course*')]) @if(request()->is('course*')) aria-current="page" @endif>Courses</a>
             <a href="/enrollment" @class(['active' => request()->is('enrollment*')]) @if(request()->is('enrollment*')) aria-current="page" @endif>Enrollments</a>
+            @can('manage-users')
+            <a href="/users" @class(['active' => request()->is('users*')]) @if(request()->is('users*')) aria-current="page" @endif>👥 Users</a>
+            @endcan
+            @auth
+            <span class="nav-user">👤 {{ auth()->user()->name }} <span class="role-badge role-{{ auth()->user()->role }}">{{ auth()->user()->roleLabel() }}</span></span>
+            <form class="logout-form" action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="logout-btn">Logout ⏻</button>
+            </form>
+            @else
+            <a href="/login" @class(['active' => request()->is('login')])>🔐 Login</a>
+            @endauth
             <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" title="Dark / Light">🌙</button>
         </div>
     </nav>

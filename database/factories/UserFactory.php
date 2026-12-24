@@ -36,6 +36,21 @@ class UserFactory extends Factory
     /**
      * Indicate that the model's email address should be unverified.
      */
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => User::ROLE_ADMIN]);
+    }
+
+    public function teacher(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => User::ROLE_TEACHER]);
+    }
+
+    public function viewer(): static
+    {
+        return $this->state(fn (array $attributes) => ['role' => User::ROLE_VIEWER]);
+    }
+
     public function unverified(): static
     {
         return $this->state(fn (array $attributes) => [

@@ -18,12 +18,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        // User::factory()->create([
-        //     'name' => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // No login users are seeded on purpose: the owner creates the first
+        // Admin at /setup, then Teacher/Viewer from the Users page.
         $courses = Course::factory(20)->create();
         $students = Student::factory(20)->create();
 

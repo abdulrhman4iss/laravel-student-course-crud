@@ -15,7 +15,9 @@
     @endif
 </form>
 
+@can('manage-enrollments')
 <a class="btn" href="/enrollment/add">➕ Enroll Student</a>
+@endcan
 
 @if(count($enrollments) > 0)
 <div class="table-wrap">
@@ -23,7 +25,8 @@
     <thead>
         <tr>
             <th>ID</th><th>Student</th><th>Course</th><th>Status</th><th>Course Capacity</th>
-            <th>Enrolled At</th><th>Edit</th><th>Delete</th>
+            <th>Enrolled At</th>@can('manage-enrollments')<th>Edit</th>@endcan
+            @can('delete-records')<th>Delete</th>@endcan
         </tr>
     </thead>
     <tbody>
@@ -45,14 +48,14 @@
                 @endif
             </td>
             <td>{{ $enrollment->created_at->format('Y-m-d') }}</td>
-            <td><a class="icon-btn" href="{{ route('enrollments.edit', $enrollment->id) }}" aria-label="Edit enrollment">📝</a></td>
-            <td>
+            @can('manage-enrollments')<td><a class="icon-btn" href="{{ route('enrollments.edit', $enrollment->id) }}" aria-label="Edit enrollment">📝</a></td>@endcan
+            @can('delete-records')<td>
                 <form action="{{ route('enrollment.delete', $enrollment->id) }}" method="POST" onsubmit="return confirm('Delete this enrollment?')">
                     @csrf
                     @method('DELETE')
                     <button class="icon-btn danger" type="submit" aria-label="Delete enrollment">❌</button>
                 </form>
-            </td>
+            </td>@endcan
         </tr>
     @endforeach
     </tbody>
